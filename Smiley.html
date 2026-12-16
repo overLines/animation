@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Pulse · Demo</title>
+<style>
+*{box-sizing:border-box}
+body{--h:266;margin:0;color:#f7f4ff;background:radial-gradient(ellipse at 50% 43%,hsl(var(--h) 54% 13%),#090a12 70%);font:16px system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:18px 5%;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #ffffff15}strong{font-size:21px;letter-spacing:-.7px}small{color:#b4aec9}
+main{flex:1;display:grid;place-items:center;align-content:center;text-align:center;padding:18px 0}
+canvas{width:100%;height:clamp(290px,56dvh,740px);pointer-events:none}
+h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.045em;margin:-.35em 0 .6em}
+button{color:inherit;border:1px solid #ffffff24;background:#ffffff06;padding:10px 15px;border-radius:22px;font:inherit;cursor:pointer}
+button:hover{background:#ffffff15}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 12px}
+nav button{font-size:14px}nav button:before{content:'';display:inline-block;width:9px;height:9px;background:hsl(var(--tone) 96% 69%);border-radius:100%;margin-right:8px}
+[aria-pressed=true]{border-color:hsl(var(--tone) 86% 72%);background:hsl(var(--tone) 60% 19%)}
+footer{justify-content:center}
+</style>
+</head>
+<body>
+<header><strong>System Pulse</strong><small>Demo · Simulierte Zustände</small></header>
+<main>
+<canvas id="pulse" aria-hidden="true"></canvas>
+<h1 aria-live="polite">Normalbetrieb</h1>
+<nav aria-label="Status wählen"></nav>
+</main>
+<footer><button id="restart">Neu aufbauen</button><button id="pause">Pausieren</button></footer>
+<script src="./smiley.js"></script>
+<script>
+const animation = new SystemPulse(document.querySelector('#pulse'));
+const modes = {Normalbetrieb:266, Online:152, Warnung:51, 'Hohe Last':26, Kritisch:352, Wartung:210};
+for (const [label,hue] of Object.entries(modes)) {
+  const b = document.createElement('button');
+  b.textContent = label;
+  b.style.setProperty('--tone',hue);
+  b.setAttribute('aria-pressed',hue===266);
+  b.onclick = () => {
+    document.querySelectorAll('nav button').forEach(el=>el.setAttribute('aria-pressed',el===b));
+    document.querySelector('h1').textContent = label;
+    document.body.style.setProperty('--h',hue);
+    animation.setHue(hue);
+  };
+  document.querySelector('nav').append(b);
+}
+const pauseButton = document.querySelector('#pause');
+pauseButton.onclick = () => {
+  if(animation.running) animation.pause(); else animation.play();
+  pauseButton.textContent = animation.running ? 'Pausieren' : 'Fortsetzen';
+};
+document.querySelector('#restart').onclick = () => {
+  animation.restart(); pauseButton.textContent='Pausieren';
+};
+</script>
+</body></html>
