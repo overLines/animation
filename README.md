@@ -1,4 +1,4 @@
-# animation
+# Animation Collections
 My Animation Collections
   Version: 1.0.0
  
