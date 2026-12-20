@@ -14,7 +14,6 @@
  * Prior written permission is required for
  * integration into third-party applications.
  *
- * No exclusive rights are granted.
  * 
  */
 
