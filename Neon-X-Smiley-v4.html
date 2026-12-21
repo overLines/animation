@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="neon_x_smiley.js" defer></script>
+<title>Neon X · Vollbildanimation</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050914}
+body{background:radial-gradient(ellipse at 50% 43%,#0b1930,#050914 75%)}
+/*! Neon X-Smiley v4.0.0 | © 2026 Benjamin Busch. Alle Rechte vorbehalten. */
+canvas[data-neon-x-smiley] {
+  display:block;
+  width:100%;
+  height:100%;
+  background:transparent;
+  pointer-events:none !important;
+}
+canvas[data-neon-x-smiley="viewport"] {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  z-index:var(--neon-x-layer, 10);
+}
+</style>
+</head>
+<body>
+<canvas data-neon-x-smiley="viewport" data-max="4" data-delay="5" aria-hidden="true"></canvas>
+ 
+</body>
+</html>
